@@ -55,6 +55,7 @@ alias gdb='gdb -tui'
 alias lg='lazygit'
 alias hss='hugo server --noHTTPCache --disableFastRender'
 alias docker=podman
+alias y='/usr/bin/yazi'
 
 set -o noclobber
 set -o vi
