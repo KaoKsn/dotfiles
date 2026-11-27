@@ -1,0 +1,11 @@
+#!/bin/sh
+
+# Bash script to change the battery charging starting point.
+if [ -d /sys/class/power_supply/BAT0 ]; then
+	if [ -z "$1" ]; then
+		echo "Usage: cstart x"
+	fi
+	echo "$1" >|/sys/class/power_supply/BAT0/charge_control_start_threshold
+else
+	echo "Couldn't acess the required files"
+fi

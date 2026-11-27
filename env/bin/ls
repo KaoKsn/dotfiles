@@ -1,0 +1,9 @@
+#!/bin/sh
+
+if [ -t 1 ]; then
+	eval "$(dircolors -b $HOME/.config/env/dircolors)"
+fi
+
+ls_bin=/usr/bin/ls # Vanilla ls
+
+exec "$ls_bin" --hyperlink=auto --color=auto "$@"

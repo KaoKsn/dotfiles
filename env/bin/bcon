@@ -1,0 +1,30 @@
+# Bluetooth Connection and Disconnection
+
+bcon() {
+	if command -v bluetoothctl &>/dev/null; then
+		# Default to connect.
+		if [ -z "$1" ]; then
+			device=$(echo "devices" | bluetoothctl | grep Device | cut -d' ' -f2)
+			echo "connect $device" | bluetoothctl
+		else
+			case "$1" in
+			0)
+				echo "disconnect" | bluetoothctl 2>/dev/null
+				;;
+			1)
+				device=$(echo "devices" | bluetoothctl | grep Device | cut -d' ' -f2)
+				echo "connect $device" | bluetoothctl
+				;;
+			*)
+				echo "bcon <0/1> - <Disconnect/Connect>"
+				exit 1
+				;;
+			esac
+		fi
+	else
+		echo "/usr/bin/bluetoothctl: not found. Install it using your package manager!"
+		exit 1
+	fi
+}
+
+bcon "$*"

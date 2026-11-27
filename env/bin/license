@@ -1,0 +1,38 @@
+#!/bin/sh
+
+# Pipe a license using the github api.
+license() {
+	if ! [ -z "$1" ]; then
+		body=$(curl -sS https://api.github.com/licenses/"$1" | jq -r '.body // empty')
+
+		if [ -f "LICENSE.md" ]; then
+			echo "Overwrite LICENSE.md(y/N): "
+			read -r choice
+
+			if [ "$choice" = "y" ]; then
+				printf "%s\n" "$body" >| LICENSE.md
+			else
+				return 0
+			fi
+		else
+			printf "%s\n" "$body" > LICENSE.md
+		fi
+
+		year=$(date +%Y)
+		name=$(git config --get user.name 2>/dev/null || echo "fullname")
+
+		escaped_name=$(printf '%s' "$name" | sed 's/[&\|\\]/\\&/g')
+
+		sed -i \
+			-e "s/\[year\]/$year/g" \
+			-e "s/\[fullname\]/$escaped_name/g" \
+			-e "s|<year>|$year|g" \
+			-e "s|<name of author>|$escaped_name|g" \
+		LICENSE.md
+	else
+		printf "Usage: license name.\nAvailable ones\n"
+		curl -sS https://api.github.com/licenses | jq -r '.[].key'
+	fi
+}
+
+license "$@"

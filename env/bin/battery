@@ -1,0 +1,29 @@
+#!/bin/sh
+
+# Print battery information (This script is specific to my unix-box, therefore it might or might not work in yours)
+
+# Print battery information onto the terminal.
+battery() {
+
+	wd=/sys/class/power_supply/BAT0
+
+	read_sys() {
+		if [ -r "$1" ]; then
+			tr -d '[:space:]' < "$1"
+		else
+			printf 'N/A'
+		fi
+	}
+
+	status=$(read_sys "$wd/status")
+	capacity=$(read_sys "$wd/capacity")
+	cycles=$(read_sys "$wd/cycle_count")
+	start_thresh=$(read_sys "$wd/charge_control_start_threshold")
+
+	printf "%-32s %s\n" "Status:" "$status"
+	printf "%-32s %s\n" "Charge:" "${capacity}%"
+	printf "%-32s %s\n" "Cycles Elapsed:" "$cycles"
+	printf "%-32s %s\n" "Charge control start threshold:" "${start_thresh}%"
+}
+
+battery

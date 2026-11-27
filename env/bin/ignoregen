@@ -1,0 +1,20 @@
+#!/bin/sh
+
+for cmd in curl jq; do
+	if ! command -v "$cmd" >/dev/null 2>&1; then
+		printf "'%s' wasn't found\n" "$cmd" >&2
+		exit 1
+fi
+done
+
+
+ignoregen() {
+	if ! [ -z "$1" ]; then
+		curl -sS https://api.github.com/gitignore/templates/"$1" | jq -r '.source // empty' >>$(pwd)/.gitignore
+	else
+		printf "Usage: ignoreme langname.\nAvailable ones\n"
+		curl -sS https://api.github.com/gitignore/templates
+	fi
+}
+
+ignoregen "$@"

@@ -1,0 +1,17 @@
+#!/bin/sh
+
+# Manager volume of the current default sink in command line.
+vol() {
+	if [ -z "$1" ]; then
+		echo "Usage: vol <percentage>"
+		return 1
+	fi
+	if [ -f /usr/bin/pactl ]; then
+		pactl set-sink-volume @DEFAULT_SINK@ "$1%"
+	else
+		echo -e "Looks like you don't have pactl.\n\tInstall either pulseaudio or pipewire!"
+		return 1
+	fi
+}
+
+vol "$*"
