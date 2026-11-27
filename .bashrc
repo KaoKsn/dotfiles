@@ -59,8 +59,8 @@ alias docker=podman
 set -o noclobber
 set -o vi
 
-if [ -f /usr/bin/nvim ]; then
-	export EDITOR=/usr/bin/nvim
+if command -v nvim >/dev/null 2>&1; then
+	export EDITOR=$(command -v nvim)
 fi
 
 if [ -f "$HOME/.cargo/env" ]; then
